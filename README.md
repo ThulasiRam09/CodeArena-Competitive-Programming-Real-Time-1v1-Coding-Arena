@@ -283,3 +283,12 @@ npm run build
   <sub>Built with precision in <strong>Obsidian Gold</strong> &amp; <strong>Warm Ivory</strong> · Track development phases in <a href="DEVELOPMENT_PROGRESS.md"><code>DEVELOPMENT_PROGRESS.md</code></a></sub><br/>
   <sub><strong>COMPETE. CODE. CONQUER.</strong></sub>
 </p>
+---
+
+<div align="center">
+
+**Author:** Thulasi Ram · [![GitHub](https://img.shields.io/badge/GitHub-ThulasiRam09-181717?style=flat-square&logo=github)](https://github.com/ThulasiRam09)
+
+If you find this project useful, consider giving it a ⭐ on GitHub!
+
+</div>
