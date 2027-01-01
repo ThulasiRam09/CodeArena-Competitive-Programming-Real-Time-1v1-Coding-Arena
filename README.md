@@ -283,7 +283,7 @@ npm run build
   <sub>Built with precision in <strong>Obsidian Gold</strong> &amp; <strong>Warm Ivory</strong> · Track development phases in <a href="DEVELOPMENT_PROGRESS.md"><code>DEVELOPMENT_PROGRESS.md</code></a></sub><br/>
   <sub><strong>COMPETE. CODE. CONQUER.</strong></sub>
 </p>
----
+
 
 <div align="center">
 
