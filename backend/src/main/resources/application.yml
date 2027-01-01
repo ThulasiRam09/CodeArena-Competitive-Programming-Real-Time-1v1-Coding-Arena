@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: codearena-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+codearena:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  jwt:
+    secret: ${JWT_SECRET:Q29kZUFyZW5hRGV2U2VjcmV0S2V5Rm9ySldUU2lnbmluZzIwMjZNdXN0QmVTdHJvbmc=}
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+  execution:
+    mode: ${EXECUTION_MODE:local-dev}
+    judge0-url: ${JUDGE0_URL:http://localhost:2358}
+    judge0-api-key: ${JUDGE0_API_KEY:}
+    timeout-seconds: 4
+    memory-limit-mb: 256
+  redis:
+    enabled: ${REDIS_ENABLED:false}
+  ai:
+    api-key: ${AI_PROVIDER_API_KEY:}
+    endpoint: ${AI_PROVIDER_ENDPOINT:}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs

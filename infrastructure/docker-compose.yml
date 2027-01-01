@@ -1,0 +1,87 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: codearena-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-codearena}
+      MYSQL_USER: ${MYSQL_USER:-codearena}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-codearena_dev_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: codearena-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  judge0-db:
+    image: postgres:16-alpine
+    container_name: codearena-judge0-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: judge0
+      POSTGRES_USER: judge0
+      POSTGRES_PASSWORD: ${JUDGE0_DB_PASSWORD:-judge0_dev_pass}
+    volumes:
+      - judge0_db_data:/var/lib/postgresql/data
+
+  judge0-redis:
+    image: redis:7-alpine
+    container_name: codearena-judge0-redis
+    restart: unless-stopped
+
+  judge0-server:
+    image: judge0/judge0:1.13.1
+    container_name: codearena-judge0-server
+    restart: unless-stopped
+    privileged: true
+    depends_on:
+      - judge0-db
+      - judge0-redis
+    ports:
+      - "2358:2358"
+    environment:
+      REDIS_HOST: judge0-redis
+      POSTGRES_HOST: judge0-db
+      POSTGRES_DB: judge0
+      POSTGRES_USER: judge0
+      POSTGRES_PASSWORD: ${JUDGE0_DB_PASSWORD:-judge0_dev_pass}
+
+  judge0-worker:
+    image: judge0/judge0:1.13.1
+    container_name: codearena-judge0-worker
+    restart: unless-stopped
+    privileged: true
+    depends_on:
+      - judge0-server
+    command: ["./scripts/workers"]
+    environment:
+      REDIS_HOST: judge0-redis
+      POSTGRES_HOST: judge0-db
+      POSTGRES_DB: judge0
+      POSTGRES_USER: judge0
+      POSTGRES_PASSWORD: ${JUDGE0_DB_PASSWORD:-judge0_dev_pass}
+
+volumes:
+  mysql_data:
+  redis_data:
+  judge0_db_data:

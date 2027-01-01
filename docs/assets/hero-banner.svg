@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="CodeArena — Compete. Code. Conquer.">
+  <title>CodeArena — Compete. Code. Conquer.</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C0C0D"/>
+      <stop offset="52%" stop-color="#141415"/>
+      <stop offset="100%" stop-color="#0C0C0D"/>
+    </linearGradient>
+
+    <radialGradient id="goldAura" cx="76%" cy="46%" r="34%">
+      <stop offset="0%" stop-color="#D6B875" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#B89B5E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0C0C0D" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D6B875" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#80652E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0C0C0D" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="goldMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B89B5E"/>
+      <stop offset="50%" stop-color="#F0D99A"/>
+      <stop offset="100%" stop-color="#A88743"/>
+    </linearGradient>
+
+    <linearGradient id="shimmerText" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#B89B5E"/>
+      <stop offset="30%" stop-color="#D6B875"/>
+      <stop offset="50%" stop-color="#F5F1E8"/>
+      <stop offset="70%" stop-color="#D6B875"/>
+      <stop offset="100%" stop-color="#B89B5E"/>
+      <animate attributeName="x1" values="-100%;100%" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="100%;300%" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29292B"/>
+      <stop offset="55%" stop-color="#232325"/>
+      <stop offset="100%" stop-color="#1B1B1D"/>
+    </linearGradient>
+
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1B1D"/>
+      <stop offset="100%" stop-color="#0C0C0D"/>
+    </linearGradient>
+
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#232325"/>
+      <stop offset="100%" stop-color="#141415"/>
+    </linearGradient>
+
+    <linearGradient id="goldTopCap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0D99A"/>
+      <stop offset="50%" stop-color="#D6B875"/>
+      <stop offset="100%" stop-color="#80652E"/>
+    </linearGradient>
+
+    <linearGradient id="goldLeftCap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B89B5E"/>
+      <stop offset="100%" stop-color="#655332"/>
+    </linearGradient>
+
+    <linearGradient id="goldRightCap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D6B875"/>
+      <stop offset="100%" stop-color="#80652E"/>
+    </linearGradient>
+
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#35332E" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#35332E" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#B89B5E" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <linearGradient id="rimGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#35332E" stop-opacity="0.4"/>
+      <stop offset="35%" stop-color="#D6B875" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#F0D99A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#35332E" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <filter id="softGoldGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="strongGoldGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="canvasClip">
+      <rect x="0" y="0" width="1200" height="340" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#canvasClip)">
+    <!-- Base obsidian background -->
+    <rect width="1200" height="340" fill="url(#bgGrad)"/>
+    <rect width="1200" height="340" fill="url(#goldAura)"/>
+
+    <!-- Subtle top horizontal grid haze -->
+    <g stroke="#292824" stroke-width="0.7" opacity="0.55">
+      <line x1="0" y1="68" x2="1200" y2="68"/>
+      <line x1="0" y1="136" x2="1200" y2="136"/>
+      <line x1="0" y1="204" x2="1200" y2="204"/>
+      <line x1="180" y1="0" x2="180" y2="220"/>
+      <line x1="420" y1="0" x2="420" y2="220"/>
+      <line x1="660" y1="0" x2="660" y2="220"/>
+      <line x1="900" y1="0" x2="900" y2="220"/>
+    </g>
+
+    <!-- Receding 3D Perspective Grid Floor -->
+    <g opacity="0.75">
+      <!-- Radial perspective rays converging at (860, 175) -->
+      <g stroke="url(#gridFade)" stroke-width="1">
+        <line x1="860" y1="180" x2="-180" y2="340"/>
+        <line x1="860" y1="180" x2="40" y2="340"/>
+        <line x1="860" y1="180" x2="240" y2="340"/>
+        <line x1="860" y1="180" x2="420" y2="340"/>
+        <line x1="860" y1="180" x2="580" y2="340"/>
+        <line x1="860" y1="180" x2="725" y2="340"/>
+        <line x1="860" y1="180" x2="860" y2="340"/>
+        <line x1="860" y1="180" x2="995" y2="340"/>
+        <line x1="860" y1="180" x2="1140" y2="340"/>
+        <line x1="860" y1="180" x2="1320" y2="340"/>
+      </g>
+      <!-- Horizon depth bands -->
+      <g stroke="#35332E" stroke-width="1">
+        <line x1="0" y1="226" x2="1200" y2="226" opacity="0.28"/>
+        <line x1="0" y1="244" x2="1200" y2="244" opacity="0.4"/>
+        <line x1="0" y1="266" x2="1200" y2="266" opacity="0.52"/>
+        <line x1="0" y1="292" x2="1200" y2="292" opacity="0.65"/>
+        <line x1="0" y1="322" x2="1200" y2="322" opacity="0.78"/>
+      </g>
+      <!-- Moving scanline shimmer over perspective floor -->
+      <rect x="0" y="220" width="1200" height="2" fill="url(#rimGlow)" opacity="0">
+        <animate attributeName="y" values="222;338;222" dur="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.45;0" dur="7s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Bottom ambient floor glow under 3D monolith -->
+    <ellipse cx="910" cy="272" rx="170" ry="34" fill="url(#floorGlow)">
+      <animate attributeName="rx" values="170;142;170" dur="4.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.9;0.55;0.9" dur="4.8s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Subtle decorative geometric rings behind monolith -->
+    <g transform="translate(910 162)" fill="none">
+      <ellipse rx="166" ry="52" stroke="#35332E" stroke-width="1.2" transform="rotate(-14)" stroke-dasharray="6 10">
+        <animateTransform attributeName="transform" type="rotate" from="-14" to="346" dur="42s" repeatCount="indefinite" additive="sum"/>
+      </ellipse>
+      <ellipse rx="142" ry="44" stroke="#B89B5E" stroke-width="1.2" opacity="0.65" transform="rotate(-14)" stroke-dasharray="90 210">
+        <animate attributeName="stroke-dashoffset" values="0;-300" dur="9s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse rx="194" ry="62" stroke="#655332" stroke-width="0.9" opacity="0.45" transform="rotate(11)" stroke-dasharray="4 14">
+        <animate attributeName="stroke-dashoffset" values="0;180" dur="14s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Floating Satellite Isometric Mini-Cubes -->
+    <!-- Satellite 1 (upper left of monolith) -->
+    <g transform="translate(752 88)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-11; 0,0" dur="3.9s" repeatCount="indefinite"/>
+        <polygon points="0,-16 15,-8 0,0 -15,-8" fill="url(#goldTopCap)" stroke="#F0D99A" stroke-width="0.7"/>
+        <polygon points="-15,-8 0,0 0,16 -15,8" fill="url(#goldLeftCap)" stroke="#B89B5E" stroke-width="0.6"/>
+        <polygon points="15,-8 0,0 0,16 15,8" fill="url(#goldRightCap)" stroke="#F0D99A" stroke-width="0.6"/>
+      </g>
+    </g>
+
+    <!-- Satellite 2 (right lower) -->
+    <g transform="translate(1078 206)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,10; 0,0" dur="4.4s" repeatCount="indefinite"/>
+        <polygon points="0,-14 13,-7 0,0 -13,-7" fill="#29292B" stroke="#D6B875" stroke-width="0.9"/>
+        <polygon points="-13,-7 0,0 0,14 -13,7" fill="#141415" stroke="#80652E" stroke-width="0.7"/>
+        <polygon points="13,-7 0,0 0,14 13,7" fill="#1B1B1D" stroke="#B89B5E" stroke-width="0.8"/>
+      </g>
+    </g>
+
+    <!-- Satellite 3 (upper right small shard) -->
+    <g transform="translate(1058 76)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,0" dur="5.2s" repeatCount="indefinite"/>
+        <polygon points="0,-10 9,-5 0,0 -9,-5" fill="#F0D99A" opacity="0.9"/>
+        <polygon points="-9,-5 0,0 0,10 -9,5" fill="#80652E" opacity="0.95"/>
+        <polygon points="9,-5 0,0 0,10 9,5" fill="#D6B875" opacity="0.95"/>
+      </g>
+    </g>
+
+    <!-- Centerpiece 3D Isometric CodeArena Monolith -->
+    <g transform="translate(910 158)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,2; 0,-12; 0,2" dur="4.8s" repeatCount="indefinite"/>
+
+        <!-- Lower obsidian pedestal slab -->
+        <polygon points="0,-42 84,0 0,42 -84,0" fill="#232325" stroke="#35332E" stroke-width="1.2" transform="translate(0, 48)"/>
+        <polygon points="-84,48 0,90 0,104 -84,62" fill="#0C0C0D" stroke="#35332E" stroke-width="1"/>
+        <polygon points="84,48 0,90 0,104 84,62" fill="#141415" stroke="#655332" stroke-width="1"/>
+
+        <!-- Gold trim ring on pedestal -->
+        <polyline points="-84,48 0,90 84,48" fill="none" stroke="#D6B875" stroke-width="1.4" opacity="0.7" filter="url(#softGoldGlow)">
+          <animate attributeName="opacity" values="0.4;0.95;0.4" dur="3.4s" repeatCount="indefinite"/>
+        </polyline>
+
+        <!-- Main isometric cube body -->
+        <polygon points="0,-78 72,-40 0,-2 -72,-40" fill="url(#cubeTop)" stroke="#D6B875" stroke-width="1.3"/>
+        <polygon points="-72,-40 0,-2 0,74 -72,36" fill="url(#cubeLeft)" stroke="#35332E" stroke-width="1.2"/>
+        <polygon points="72,-40 0,-2 0,74 72,36" fill="url(#cubeRight)" stroke="#80652E" stroke-width="1.2"/>
+
+        <!-- Recessed inner bevels on side faces -->
+        <polygon points="-58,-22 -12,2 -12,56 -58,32" fill="#141415" stroke="#292824" stroke-width="1"/>
+        <polygon points="58,-22 12,2 12,56 58,32" fill="#1B1B1D" stroke="#35332E" stroke-width="1"/>
+
+        <!-- Metallic gold glowing vertical & ridge seams -->
+        <line x1="0" y1="-2" x2="0" y2="74" stroke="url(#goldMetallic)" stroke-width="2" filter="url(#softGoldGlow)"/>
+        <polyline points="-72,-40 0,-2 72,-40" fill="none" stroke="#F0D99A" stroke-width="1.6" opacity="0.9"/>
+
+        <!-- Glowing left face telemetry bars -->
+        <g stroke-linecap="round">
+          <line x1="-48" y1="-6" x2="-22" y2="8" stroke="#D6B875" stroke-width="3" opacity="0.9">
+            <animate attributeName="opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/>
+          </line>
+          <line x1="-48" y1="8" x2="-28" y2="18.5" stroke="#B89B5E" stroke-width="2.5" opacity="0.7"/>
+          <line x1="-48" y1="21" x2="-19" y2="36" stroke="#80652E" stroke-width="2.5" opacity="0.65"/>
+        </g>
+
+        <!-- Right face mini arena duel vs bars -->
+        <g stroke-linecap="round">
+          <line x1="22" y1="8" x2="48" y2="-6" stroke="#F0D99A" stroke-width="3" opacity="0.95">
+            <animate attributeName="opacity" values="0.6;1;0.6" dur="2.1s" repeatCount="indefinite"/>
+          </line>
+          <line x1="22" y1="22" x2="42" y2="11.5" stroke="#B89B5E" stroke-width="2.5" opacity="0.75"/>
+          <line x1="22" y1="36" x2="49" y2="21.5" stroke="#655332" stroke-width="2.5" opacity="0.65"/>
+        </g>
+
+        <!-- Floating apex gold prism cap above main cube -->
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0,-6; 0,-18; 0,-6" dur="4.8s" repeatCount="indefinite"/>
+          <polygon points="0,-96 34,-78 0,-60 -34,-78" fill="url(#goldTopCap)" stroke="#F5F1E8" stroke-width="0.8" filter="url(#softGoldGlow)"/>
+          <polygon points="-34,-78 0,-60 0,-42 -34,-60" fill="url(#goldLeftCap)" stroke="#B89B5E" stroke-width="0.7"/>
+          <polygon points="34,-78 0,-60 0,-42 34,-60" fill="url(#goldRightCap)" stroke="#F0D99A" stroke-width="0.7"/>
+          <!-- Glowing code glyph on top face -->
+          <text x="0" y="-26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#F0D99A" filter="url(#strongGoldGlow)" opacity="0.95">&lt;/&gt;</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Minimal floating telemetry callouts -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">
+      <!-- Top-right badge -->
+      <g transform="translate(1018 118)">
+        <rect width="114" height="26" rx="4" fill="#141415" fill-opacity="0.92" stroke="#35332E" stroke-width="1"/>
+        <circle cx="13" cy="13" r="3" fill="#D6B875">
+          <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <text x="24" y="16.5" fill="#F5F1E8" letter-spacing="0.8">STOMP LIVE</text>
+      </g>
+      <!-- Bottom-left of monolith badge -->
+      <g transform="translate(692 224)">
+        <rect width="106" height="26" rx="4" fill="#141415" fill-opacity="0.92" stroke="#35332E" stroke-width="1"/>
+        <text x="12" y="16.5" fill="#B2ACA2" letter-spacing="0.6">JUDGE0</text>
+        <text x="64" y="16.5" fill="#D6B875" font-weight="700">READY</text>
+      </g>
+    </g>
+
+    <!-- Drifting Ambient Gold Dust Particles -->
+    <g fill="#F0D99A">
+      <circle cx="710" cy="240" r="1.8" opacity="0">
+        <animate attributeName="cy" values="260;70" dur="6.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0" dur="6.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="805" cy="270" r="1.3" opacity="0">
+        <animate attributeName="cy" values="285;48" dur="8.1s" begin="1.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.65;0" dur="8.1s" begin="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="965" cy="250" r="2" opacity="0">
+        <animate attributeName="cy" values="275;62" dur="7.2s" begin="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.9;0" dur="7.2s" begin="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1032" cy="220" r="1.4" opacity="0">
+        <animate attributeName="cy" values="250;90" dur="6.8s" begin="0.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.7;0" dur="6.8s" begin="0.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1110" cy="260" r="1.6" opacity="0">
+        <animate attributeName="cy" values="290;110" dur="9s" begin="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.6;0" dur="9s" begin="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="640" cy="210" r="1.2" opacity="0">
+        <animate attributeName="cy" values="240;115" dur="7.6s" begin="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.5;0" dur="7.6s" begin="2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Left Editorial Brand Column -->
+    <g transform="translate(64 56)">
+      <!-- Eyebrow status pill -->
+      <g>
+        <rect x="0" y="0" width="268" height="26" rx="4" fill="#1B1B1D" stroke="#35332E" stroke-width="1"/>
+        <circle cx="14" cy="13" r="3.5" fill="#D6B875" filter="url(#softGoldGlow)">
+          <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+        <text x="27" y="16.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#D6B875" letter-spacing="1.6">OBSIDIAN GOLD  ·  FULL STACK</text>
+      </g>
+
+      <!-- Main Wordmark -->
+      <text x="0" y="96" font-family="'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="66" font-weight="800" letter-spacing="3.5">
+        <tspan fill="#F5F1E8">CODE</tspan><tspan fill="url(#shimmerText)">ARENA</tspan>
+      </text>
+
+      <!-- Accent rule -->
+      <rect x="2" y="114" width="124" height="3" fill="url(#goldMetallic)"/>
+      <rect x="134" y="114" width="28" height="3" fill="#35332E"/>
+      <rect x="170" y="114" width="8" height="3" fill="#80652E"/>
+
+      <!-- Tagline -->
+      <text x="2" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" font-weight="700" fill="#D6B875" letter-spacing="4.2">COMPETE. CODE. CONQUER.</text>
+
+      <!-- Subtitle -->
+      <text x="2" y="176" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14.5" fill="#B2ACA2">Competitive programming workspace, real-time 1v1 duels, rated contests &amp; sandboxed judging.</text>
+
+      <!-- Tech Pill Row -->
+      <g transform="translate(0 202)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">
+        <g>
+          <rect x="0" y="0" width="76" height="26" rx="4" fill="#1B1B1D" stroke="#655332" stroke-width="1"/>
+          <text x="38" y="16.5" text-anchor="middle" fill="#F0D99A">JAVA 21</text>
+        </g>
+        <g transform="translate(86 0)">
+          <rect x="0" y="0" width="136" height="26" rx="4" fill="#1B1B1D" stroke="#35332E" stroke-width="1"/>
+          <text x="68" y="16.5" text-anchor="middle" fill="#F5F1E8">SPRING BOOT 3.4</text>
+        </g>
+        <g transform="translate(232 0)">
+          <rect x="0" y="0" width="84" height="26" rx="4" fill="#1B1B1D" stroke="#35332E" stroke-width="1"/>
+          <text x="42" y="16.5" text-anchor="middle" fill="#F5F1E8">REACT 19</text>
+        </g>
+        <g transform="translate(326 0)">
+          <rect x="0" y="0" width="102" height="26" rx="4" fill="#1B1B1D" stroke="#35332E" stroke-width="1"/>
+          <text x="51" y="16.5" text-anchor="middle" fill="#B2ACA2">MONACO IDE</text>
+        </g>
+        <g transform="translate(438 0)">
+          <rect x="0" y="0" width="138" height="26" rx="4" fill="#1B1B1D" stroke="#655332" stroke-width="1"/>
+          <text x="69" y="16.5" text-anchor="middle" fill="#D6B875">WEBSOCKET ARENA</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Outer Hairline Obsidian Gold Frame & Corner Brackets -->
+    <rect x="1" y="1" width="1198" height="338" rx="14" fill="none" stroke="#35332E" stroke-width="1.5"/>
+    <rect x="1" y="1" width="1198" height="2" fill="url(#rimGlow)"/>
+
+    <!-- Neo-brutalist corner brackets -->
+    <g fill="none" stroke="#D6B875" stroke-width="2" opacity="0.85">
+      <path d="M16 32 L16 16 L32 16"/>
+      <path d="M1168 16 L1184 16 L1184 32"/>
+      <path d="M16 308 L16 324 L32 324"/>
+      <path d="M1168 324 L1184 324 L1184 308"/>
+    </g>
+  </g>
+</svg>

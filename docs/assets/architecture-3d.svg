@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-label="CodeArena 3D Layered System Architecture">
+  <title>CodeArena 3D Layered System Architecture</title>
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C0C0D"/>
+      <stop offset="50%" stop-color="#141415"/>
+      <stop offset="100%" stop-color="#0C0C0D"/>
+    </linearGradient>
+
+    <radialGradient id="centerAura" cx="50%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#D6B875" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#80652E" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0C0C0D" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="slabTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29292B"/>
+      <stop offset="100%" stop-color="#1B1B1D"/>
+    </linearGradient>
+
+    <linearGradient id="slabTopCenter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2F2C24"/>
+      <stop offset="55%" stop-color="#232325"/>
+      <stop offset="100%" stop-color="#1B1B1D"/>
+    </linearGradient>
+
+    <linearGradient id="slabLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1B1D"/>
+      <stop offset="100%" stop-color="#0C0C0D"/>
+    </linearGradient>
+
+    <linearGradient id="slabRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#232325"/>
+      <stop offset="100%" stop-color="#141415"/>
+    </linearGradient>
+
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#80652E"/>
+      <stop offset="50%" stop-color="#F0D99A"/>
+      <stop offset="100%" stop-color="#B89B5E"/>
+    </linearGradient>
+
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#35332E" opacity="0.65"/>
+    </pattern>
+
+    <clipPath id="archClip">
+      <rect x="0" y="0" width="1100" height="300" rx="12"/>
+    </clipPath>
+
+    <!-- Reusable motion paths between layers -->
+    <path id="p1to2Top" d="M312 132 C356 132, 368 122, 412 122"/>
+    <path id="p2to1Bot" d="M412 162 C368 162, 356 170, 312 170"/>
+    <path id="p2to3Top" d="M688 122 C732 122, 744 132, 788 132"/>
+    <path id="p3to2Bot" d="M788 170 C744 170, 732 162, 688 162"/>
+  </defs>
+
+  <g clip-path="url(#archClip)">
+    <rect width="1100" height="300" fill="url(#archBg)"/>
+    <rect width="1100" height="300" fill="url(#dotGrid)"/>
+    <rect width="1100" height="300" fill="url(#centerAura)"/>
+
+    <!-- Top header bar inside SVG -->
+    <g transform="translate(36 22)">
+      <rect width="8" height="8" fill="#D6B875"/>
+      <text x="18" y="8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#F5F1E8" letter-spacing="2">SYSTEM ARCHITECTURE</text>
+      <text x="196" y="8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#858078" letter-spacing="1">3-TIER ISOMETRIC TOPOLOGY</text>
+    </g>
+
+    <!-- Right-top protocol tag -->
+    <g transform="translate(888 18)">
+      <rect width="176" height="22" rx="4" fill="#1B1B1D" stroke="#35332E" stroke-width="1"/>
+      <circle cx="12" cy="11" r="2.8" fill="#D6B875">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="22" y="14.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#B2ACA2" letter-spacing="0.8">REST / JWT · STOMP WS</text>
+    </g>
+
+    <!-- Connection Rails & Animated Signal Packets -->
+    <g fill="none">
+      <!-- Layer 1 -> Layer 2 (top rail) -->
+      <use href="#p1to2Top" stroke="#35332E" stroke-width="2.5"/>
+      <use href="#p1to2Top" stroke="url(#goldLine)" stroke-width="1.6" stroke-dasharray="10 12">
+        <animate attributeName="stroke-dashoffset" values="0;-44" dur="1.8s" repeatCount="indefinite"/>
+      </use>
+      <!-- Layer 2 -> Layer 1 (bottom return rail) -->
+      <use href="#p2to1Bot" stroke="#35332E" stroke-width="2.5"/>
+      <use href="#p2to1Bot" stroke="#B89B5E" stroke-width="1.4" stroke-dasharray="8 14" opacity="0.85">
+        <animate attributeName="stroke-dashoffset" values="0;-44" dur="2.1s" repeatCount="indefinite"/>
+      </use>
+
+      <!-- Layer 2 -> Layer 3 (top rail) -->
+      <use href="#p2to3Top" stroke="#35332E" stroke-width="2.5"/>
+      <use href="#p2to3Top" stroke="url(#goldLine)" stroke-width="1.6" stroke-dasharray="10 12">
+        <animate attributeName="stroke-dashoffset" values="0;-44" dur="1.8s" repeatCount="indefinite"/>
+      </use>
+      <!-- Layer 3 -> Layer 2 (bottom return rail) -->
+      <use href="#p3to2Bot" stroke="#35332E" stroke-width="2.5"/>
+      <use href="#p3to2Bot" stroke="#B89B5E" stroke-width="1.4" stroke-dasharray="8 14" opacity="0.85">
+        <animate attributeName="stroke-dashoffset" values="0;-44" dur="2.1s" repeatCount="indefinite"/>
+      </use>
+    </g>
+
+    <!-- Flowing signal orbs -->
+    <g fill="#F0D99A" filter="url(#glow)">
+      <circle r="3.6">
+        <animateMotion dur="2.2s" repeatCount="indefinite">
+          <mpath href="#p1to2Top"/>
+        </animateMotion>
+      </circle>
+      <circle r="3" fill="#D6B875">
+        <animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite">
+          <mpath href="#p2to1Bot"/>
+        </animateMotion>
+      </circle>
+      <circle r="3.6">
+        <animateMotion dur="2.2s" begin="0.4s" repeatCount="indefinite">
+          <mpath href="#p2to3Top"/>
+        </animateMotion>
+      </circle>
+      <circle r="3" fill="#D6B875">
+        <animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite">
+          <mpath href="#p3to2Bot"/>
+        </animateMotion>
+      </circle>
+    </g>
+
+    <!-- Tiny protocol labels above rails -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle" fill="#858078">
+      <text x="362" y="114">HTTPS / WSS</text>
+      <text x="362" y="185">LIVE EVENTS</text>
+      <text x="738" y="114">HTTP / JPA</text>
+      <text x="738" y="185">VERDICTS</text>
+    </g>
+
+    <!-- ==================== LAYER 1: CLIENT LAYER ==================== -->
+    <g transform="translate(182 152)">
+      <!-- Ground shadow -->
+      <ellipse cx="0" cy="76" rx="112" ry="18" fill="#0C0C0D" opacity="0.8"/>
+      <ellipse cx="0" cy="76" rx="84" ry="11" fill="#80652E" opacity="0.14"/>
+
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="5s" repeatCount="indefinite"/>
+
+        <!-- Base 3D slab -->
+        <polygon points="-122,-42 122,-42 122,42 -122,42" fill="#141415" stroke="#35332E" stroke-width="1" opacity="0"/>
+        <!-- Isometric Extrusion -->
+        <polygon points="0,-74 128,-22 0,30 -128,-22" fill="url(#slabTop)" stroke="#B89B5E" stroke-width="1.2"/>
+        <polygon points="-128,-22 0,30 0,48 -128,-4" fill="url(#slabLeft)" stroke="#35332E" stroke-width="1"/>
+        <polygon points="128,-22 0,30 0,48 128,-4" fill="url(#slabRight)" stroke="#655332" stroke-width="1"/>
+
+        <!-- Second lifted floating plate inside Layer 1 -->
+        <polygon points="0,-84 102,-42 0,0 -102,-42" fill="#1B1B1D" stroke="#35332E" stroke-width="1" opacity="0.95"/>
+
+        <!-- 3 module micro-chips on top plate -->
+        <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle">
+          <rect x="-86" y="-56" width="172" height="22" rx="3" fill="#232325" stroke="#655332" stroke-width="0.9"/>
+          <text x="0" y="-42" fill="#F0D99A" font-weight="700">REACT 19 + TYPESCRIPT</text>
+
+          <rect x="-86" y="-28" width="82" height="20" rx="3" fill="#141415" stroke="#35332E" stroke-width="0.9"/>
+          <text x="-45" y="-14.5" fill="#F5F1E8" font-size="8.5">MONACO IDE</text>
+
+          <rect x="4" y="-28" width="82" height="20" rx="3" fill="#141415" stroke="#35332E" stroke-width="0.9"/>
+          <text x="45" y="-14.5" fill="#B2ACA2" font-size="8.5">WEBGL2 / 3JS</text>
+        </g>
+
+        <!-- Layer label under slab -->
+        <text x="0" y="70" text-anchor="middle" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#F5F1E8" letter-spacing="1.4">01 · CLIENT LAYER</text>
+        <text x="0" y="85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#858078">Vite Proxy · STOMP Client</text>
+      </g>
+    </g>
+
+    <!-- ==================== LAYER 2: CORE API & BROKER ==================== -->
+    <g transform="translate(550 146)">
+      <!-- Ground shadow -->
+      <ellipse cx="0" cy="82" rx="126" ry="20" fill="#0C0C0D" opacity="0.88"/>
+      <ellipse cx="0" cy="82" rx="96" ry="13" fill="#D6B875" opacity="0.18"/>
+
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,-4; 0,-11; 0,-4" dur="4.6s" begin="0.4s" repeatCount="indefinite"/>
+
+        <!-- Lower pedestal rim -->
+        <polygon points="0,-64 134,-8 0,48 -134,-8" fill="#141415" stroke="#655332" stroke-width="1"/>
+        <polygon points="-134,-8 0,48 0,62 -134,6" fill="#0C0C0D" stroke="#35332E" stroke-width="1"/>
+        <polygon points="134,-8 0,48 0,62 134,6" fill="#141415" stroke="#80652E" stroke-width="1"/>
+
+        <!-- Main emphasized central slab -->
+        <polygon points="0,-82 138,-26 0,30 -138,-26" fill="url(#slabTopCenter)" stroke="#D6B875" stroke-width="1.5" filter="url(#glow)"/>
+        <polygon points="-138,-26 0,30 0,46 -138,-10" fill="url(#slabLeft)" stroke="#80652E" stroke-width="1.1"/>
+        <polygon points="138,-26 0,30 0,46 138,-10" fill="url(#slabRight)" stroke="#D6B875" stroke-width="1.1"/>
+
+        <!-- Highlight front edge -->
+        <polyline points="-138,-26 0,30 138,-26" fill="none" stroke="#F0D99A" stroke-width="1.4" opacity="0.9"/>
+
+        <!-- Inner core stack plate -->
+        <polygon points="0,-94 110,-48 0,-2 -110,-48" fill="#1B1B1D" stroke="#B89B5E" stroke-width="1"/>
+
+        <!-- Central service chips -->
+        <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+          <rect x="-94" y="-66" width="188" height="24" rx="3" fill="#29292B" stroke="#D6B875" stroke-width="1"/>
+          <text x="0" y="-50.5" font-size="10" fill="#F0D99A" font-weight="700">SPRING BOOT 3.4 · JAVA 21</text>
+
+          <rect x="-94" y="-36" width="90" height="22" rx="3" fill="#141415" stroke="#655332" stroke-width="0.9"/>
+          <text x="-49" y="-21.5" font-size="8.5" fill="#F5F1E8">JWT + RBAC</text>
+
+          <rect x="4" y="-36" width="90" height="22" rx="3" fill="#141415" stroke="#655332" stroke-width="0.9"/>
+          <text x="49" y="-21.5" font-size="8.5" fill="#D6B875">STOMP BROKER</text>
+        </g>
+
+        <!-- Center label under slab -->
+        <text x="0" y="78" text-anchor="middle" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#F0D99A" letter-spacing="1.4">02 · CORE API &amp; BROKER</text>
+        <text x="0" y="93" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#B2ACA2">Rate Limiter · Duels · Contests</text>
+      </g>
+    </g>
+
+    <!-- ==================== LAYER 3: JUDGE & PERSISTENCE ==================== -->
+    <g transform="translate(918 152)">
+      <!-- Ground shadow -->
+      <ellipse cx="0" cy="76" rx="112" ry="18" fill="#0C0C0D" opacity="0.8"/>
+      <ellipse cx="0" cy="76" rx="84" ry="11" fill="#80652E" opacity="0.14"/>
+
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="5.2s" begin="0.9s" repeatCount="indefinite"/>
+
+        <!-- Isometric slab -->
+        <polygon points="0,-74 128,-22 0,30 -128,-22" fill="url(#slabTop)" stroke="#B89B5E" stroke-width="1.2"/>
+        <polygon points="-128,-22 0,30 0,48 -128,-4" fill="url(#slabLeft)" stroke="#35332E" stroke-width="1"/>
+        <polygon points="128,-22 0,30 0,48 128,-4" fill="url(#slabRight)" stroke="#655332" stroke-width="1"/>
+
+        <!-- Floating secondary plate -->
+        <polygon points="0,-84 102,-42 0,0 -102,-42" fill="#1B1B1D" stroke="#35332E" stroke-width="1" opacity="0.95"/>
+
+        <!-- Chips -->
+        <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+          <rect x="-86" y="-56" width="172" height="22" rx="3" fill="#232325" stroke="#655332" stroke-width="0.9"/>
+          <text x="0" y="-42" font-size="9.5" fill="#F0D99A" font-weight="700">JUDGE0 CE / SANDBOX</text>
+
+          <rect x="-86" y="-28" width="82" height="20" rx="3" fill="#141415" stroke="#35332E" stroke-width="0.9"/>
+          <text x="-45" y="-14.5" font-size="8.5" fill="#F5F1E8">H2 / MYSQL 8</text>
+
+          <rect x="4" y="-28" width="82" height="20" rx="3" fill="#141415" stroke="#35332E" stroke-width="0.9"/>
+          <text x="45" y="-14.5" font-size="8.5" fill="#B2ACA2">REDIS 7</text>
+        </g>
+
+        <!-- Label -->
+        <text x="0" y="70" text-anchor="middle" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#F5F1E8" letter-spacing="1.4">03 · JUDGE &amp; STORAGE</text>
+        <text x="0" y="85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#858078">CPU / Mem Limits · No Network</text>
+      </g>
+    </g>
+
+    <!-- Bottom Mode Strip -->
+    <g transform="translate(36 266)">
+      <rect width="1028" height="22" rx="4" fill="#141415" stroke="#292824" stroke-width="1"/>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.6">
+        <text x="14" y="14.5" fill="#D6B875" font-weight="700">DEV (ZERO DOCKER)</text>
+        <text x="136" y="14.5" fill="#858078">H2 File DB · In-Memory STOMP Broker · Local Timeout Sandbox</text>
+        <line x1="538" y1="5" x2="538" y2="17" stroke="#35332E" stroke-width="1"/>
+        <text x="554" y="14.5" fill="#F0D99A" font-weight="700">PROD (DOCKER)</text>
+        <text x="650" y="14.5" fill="#858078">MySQL 8 · Redis 7 · Judge0 CE Isolated Containers</text>
+      </g>
+    </g>
+
+    <!-- Outer Obsidian Gold Frame -->
+    <rect x="1" y="1" width="1098" height="298" rx="12" fill="none" stroke="#35332E" stroke-width="1.5"/>
+    <g fill="none" stroke="#D6B875" stroke-width="1.8" opacity="0.8">
+      <path d="M12 24 L12 12 L24 12"/>
+      <path d="M1076 12 L1088 12 L1088 24"/>
+      <path d="M12 276 L12 288 L24 288"/>
+      <path d="M1076 288 L1088 288 L1088 276"/>
+    </g>
+  </g>
+</svg>

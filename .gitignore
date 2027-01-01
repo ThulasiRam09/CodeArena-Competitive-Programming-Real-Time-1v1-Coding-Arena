@@ -1,0 +1,22 @@
+@"
+# Dependencies & Builds
+frontend/node_modules/
+frontend/dist/
+backend/target/
+
+# Local Dev Database & Logs
+backend/data/
+*.log
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+"@ | Set-Content -Encoding UTF8 .gitignore

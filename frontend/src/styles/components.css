@@ -1,0 +1,187 @@
+/* Obsidian Gold Component System — Brushed Metal, Graphite & Warm Ivory */
+@layer components {
+  .text-gradient-animated {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .cyber-divider {
+    height: 1px;
+    background-color: var(--border);
+  }
+
+  .hero-cyber {
+    position: relative;
+    background-color: var(--bg-primary);
+    background-image:
+      linear-gradient(var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .hero-cyber::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, var(--bg-primary) 94%);
+    pointer-events: none;
+  }
+
+  .hero-orb {
+    display: none;
+  }
+
+  .ca-brushed-metal {
+    background-color: var(--surface);
+    background-image:
+      linear-gradient(
+        135deg,
+        rgba(214, 184, 117, 0.08) 0%,
+        rgba(240, 217, 154, 0.03) 38%,
+        rgba(184, 155, 94, 0.09) 68%,
+        transparent 100%
+      );
+    border: 1px solid var(--accent-secondary);
+  }
+
+  .banner-cyber {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-primary);
+  }
+
+  .surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--ca-shadow-card);
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-normal),
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .surface-card-hover {
+    @apply surface-card;
+  }
+
+  .surface-card-hover:hover {
+    border-color: var(--accent-primary);
+    transform: translate(-1px, -1px);
+    box-shadow: var(--ca-shadow-accent);
+  }
+
+  .cyber-gradient-frame {
+    position: relative;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-primary);
+    background-color: var(--surface);
+    box-shadow: 4px 4px 0 0 var(--accent-secondary);
+  }
+
+  .cyber-gradient-frame > .cyber-frame-inner {
+    border-radius: calc(var(--radius-sm) - 1px);
+    background-color: var(--surface);
+    height: 100%;
+    width: 100%;
+  }
+
+  /* Primary: Metallic Gold background with crisp dark readable text */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider disabled:cursor-not-allowed disabled:opacity-40;
+    border-radius: var(--radius-sm);
+    color: #14120D;
+    background: var(--gradient-gold);
+    border: 1px solid var(--accent-secondary);
+    transition:
+      filter var(--transition-fast),
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.07);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 0 var(--border-strong);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  /* Secondary: Neutral surface with Gold border */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider disabled:cursor-not-allowed disabled:opacity-40;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    background-color: var(--surface);
+    border: 1px solid var(--accent-primary);
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--ca-accent-dim);
+    border-color: var(--accent-highlight);
+  }
+
+  .btn-rose {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider disabled:cursor-not-allowed disabled:opacity-40;
+    border-radius: var(--radius-sm);
+    color: var(--accent-primary);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .btn-rose:hover:not(:disabled) {
+    background-color: var(--ca-accent-dim);
+    border-color: var(--accent-primary);
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2 text-sm focus:outline-none;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  .input-field:focus {
+    border-color: var(--accent-primary);
+    background-color: var(--surface);
+  }
+
+  /* Semantic Obsidian Gold / Warm Ivory Status Badges (zero red/green/blue/orange/pink/violet/purple) */
+  .badge-accepted {
+    background: var(--gradient-gold);
+    border: 1px solid var(--accent-secondary);
+    color: #14120D;
+  }
+
+  .badge-error {
+    background-color: var(--surface-raised);
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+  }
+
+  .badge-berry {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+  }
+}
